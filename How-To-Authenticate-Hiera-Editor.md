@@ -24,10 +24,10 @@ name: "puppetlabs node"
 ```
 
 Replace the `$1` with `["$1", hiera-editor-tool]` in that section. So the whole line would be:
-`allow: ["$1", hiera-editor-tool]`
+`allow: ["$1", hiera-editor-tool]`. Depending on certificate name of your choise, the name `hiera-editor-tool` might me different.
 
 ### Step 2
-Add a new block to the `rules` section:
+Add a new block to the beginning of the `rules` section:
 
 ```
 {
