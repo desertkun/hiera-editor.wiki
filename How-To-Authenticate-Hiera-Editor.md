@@ -23,8 +23,13 @@ sort-order: 500
 name: "puppetlabs node"
 ```
 
-Replace the `$1` with `["$1", hiera-editor-tool]` in that section. So the whole line would be:
-`allow: ["$1", hiera-editor-tool]`. Depending on certificate name of your choise, the name `hiera-editor-tool` might me different.
+Replace the `$1` with 
+`["$1", {extensions: {pp_project: hiera_editor}}]` in that section. 
+
+So the whole line would be:
+```
+allow: ["$1", {extensions: {pp_project: hiera_editor}}]
+```
 
 ### Step 2
 Add a new block to the beginning of the `rules` section:
@@ -36,7 +41,7 @@ Add a new block to the beginning of the `rules` section:
         type: path
         method: get
     }
-    allow: [hiera-editor-tool]
+    allow: {extensions: {pp_project: hiera_editor}}
     sort-order: 500
     name: "puppetlabs certificate list"
 },   
@@ -46,6 +51,8 @@ Reboot the **Puppet Server**:
 ```
 /etc/init.d/puppetserver restart
 ```
+
+You only need to do this once for all instances of Hiera Editor.
 
 ## ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Password to complete workspace setup: 
 `MASTER`
