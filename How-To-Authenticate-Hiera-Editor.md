@@ -42,7 +42,7 @@ Add a new block to the beginning of the `rules` section:
         method: get
     }
     allow: {extensions: {pp_project: hiera_editor}}
-    sort-order: 500
+    sort-order: 400
     name: "puppetlabs certificate list"
 },   
 ```
